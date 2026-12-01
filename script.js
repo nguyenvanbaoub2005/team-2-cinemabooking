@@ -117,29 +117,34 @@ function updateSeatSummary() {
   document.getElementById('confirm-btn').disabled = selectedSeats.size === 0;
 }
 
+function showMessage(text, type) {
+  const message = document.getElementById('message');
+  message.textContent = text;
+  message.className = 'message' + (text && type ? ' ' + type : '');
+}
+
 function onSeatClick(event) {
   const seat = event.target.closest('.seat');
   if (!seat || seat.classList.contains('booked')) return;
 
   const code = seat.dataset.seat;
-  const message = document.getElementById('message');
 
   if (selectedSeats.has(code)) {
     selectedSeats.delete(code);
     seat.classList.remove('selected');
-    message.textContent = '';
+    showMessage('');
   } else {
     const places = seat.classList.contains('couple') ? 2 : 1;
     let count = 0;
     selectedSeats.forEach((info) => { count += info.places; });
     if (count + places > MAX_SEATS) {
-      message.textContent = 'Tối đa 6 ghế mỗi lượt';
+      showMessage('Tối đa 6 ghế mỗi lượt', 'error');
       return;
     }
     const price = parseInt(seat.querySelector('small').textContent.slice(1), 10);
     selectedSeats.set(code, { places, price });
     seat.classList.add('selected');
-    message.textContent = '';
+    showMessage('');
   }
   updateSeatSummary();
 }
@@ -166,9 +171,11 @@ function onConfirm() {
   if (!selectedSeats.size) return;
   const isolated = findIsolatedSeats();
   if (isolated.length) {
-    document.getElementById('message').textContent =
+    showMessage(
       'Không thể đặt: ' + isolated.map((s) => 'ghế ' + s.code + ' ở hàng ' + s.row).join(', ') +
-      ' bị trống lẻ';
+      ' bị trống lẻ',
+      'error'
+    );
     return;
   }
   const total = document.getElementById('total').textContent;
@@ -183,7 +190,7 @@ function onConfirm() {
   comboQty.fill(0);
   document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
   updateSeatSummary();
-  document.getElementById('message').textContent = 'Đặt ghế thành công! Tổng tiền: ' + total;
+  showMessage('Đặt ghế thành công! Tổng tiền: ' + total, 'success');
 }
 
 renderSeatMap();
