@@ -22,6 +22,16 @@ for (const row of ['A', 'B', 'C', 'D', 'E']) {
   }
 }
 
+const STORAGE_KEY = 'bookedSeats';
+function loadBooked() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved)) return new Set(saved);
+  } catch (e) {}
+  return new Set(INITIAL_BOOKED);
+}
+const bookedSeats = loadBooked();
+
 function createSeat(code, type, price, booked, wide) {
   const seat = document.createElement('div');
   seat.className = 'seat ' + (booked ? 'booked' : type) + (wide ? ' wide' : '');
@@ -49,7 +59,7 @@ function renderSeatMap() {
         code,
         isVip ? 'vip' : 'standard',
         ROW_PRICE[rowLabel],
-        INITIAL_BOOKED.includes(code),
+        bookedSeats.has(code),
         false
       ));
     }
@@ -59,7 +69,7 @@ function renderSeatMap() {
   const coupleRow = document.createElement('div');
   coupleRow.className = 'row';
   COUPLE_SEATS.forEach((code) => {
-    coupleRow.appendChild(createSeat(code, 'couple', COUPLE_PRICE, INITIAL_BOOKED.includes(code), true));
+    coupleRow.appendChild(createSeat(code, 'couple', COUPLE_PRICE, bookedSeats.has(code), true));
   });
   map.appendChild(coupleRow);
 }
@@ -104,6 +114,7 @@ function updateSeatSummary() {
     selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : 'Chưa chọn ghế';
   document.getElementById('seat-count').textContent = count + '/' + MAX_SEATS;
   document.getElementById('total').textContent = '$' + total;
+  document.getElementById('confirm-btn').disabled = selectedSeats.size === 0;
 }
 
 function onSeatClick(event) {
@@ -133,6 +144,24 @@ function onSeatClick(event) {
   updateSeatSummary();
 }
 
+function onConfirm() {
+  if (!selectedSeats.size) return;
+  const total = document.getElementById('total').textContent;
+  selectedSeats.forEach((info, code) => {
+    bookedSeats.add(code);
+    const seat = document.querySelector('[data-seat="' + code + '"]');
+    seat.classList.remove('selected', 'standard', 'vip', 'couple');
+    seat.classList.add('booked');
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(bookedSeats)));
+  selectedSeats.clear();
+  comboQty.fill(0);
+  document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
+  updateSeatSummary();
+  document.getElementById('message').textContent = 'Đặt ghế thành công! Tổng tiền: ' + total;
+}
+
 renderSeatMap();
 renderCombos();
+document.getElementById('confirm-btn').addEventListener('click', onConfirm);
 document.getElementById('seat-map').addEventListener('click', onSeatClick);
