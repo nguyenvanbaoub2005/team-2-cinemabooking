@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt ghế rạp chiếu phim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="theater">
+      <div class="screen">Màn hình</div>
+      <div id="seat-map" class="seat-map"></div>
+
+      <ul class="legend">
+        <li><span class="dot standard"></span> Ghế thường</li>
+        <li><span class="dot vip"></span> Ghế VIP</li>
+        <li><span class="dot couple"></span> Ghế đôi</li>
+        <li><span class="dot booked"></span> Đã đặt</li>
+        <li><span class="dot selected"></span> Đang chọn</li>
+      </ul>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h2>Chọn combo</h2>
+        <div id="combo-list" class="combo-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="summary-row">
+          <div>
+            <div class="label">Ghế đã chọn:</div>
+            <div id="selected-seats" class="sub">Chưa chọn ghế</div>
+            <div id="seat-count" class="sub">0/6</div>
+          </div>
+          <div class="right">
+            <div class="label">Tổng tiền:</div>
+            <div id="total" class="total">$0</div>
+          </div>
+        </div>
+        <button id="confirm-btn" type="button" disabled>Xác nhận đặt ghế</button>
+        <div id="message" class="message" role="status"></div>
+      </div>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
