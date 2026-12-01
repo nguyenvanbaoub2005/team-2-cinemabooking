@@ -1,6 +1,6 @@
 # Ứng dụng đặt ghế rạp chiếu phim
 
-- Nhóm: (số nhóm và các thành viên)
+- Nhóm 2: Trà Anh Thơ, Nguyễn Văn Bảo
 - Chủ đề: Đặt ghế rạp chiếu phim cho một suất chiếu.
 - Khách hàng: Rạp chiếu phim.
 - Mục tiêu: Giúp khách chọn ghế còn trống, chọn loại vé cho từng ghế, xem tổng tiền và xác nhận đặt ghế.
