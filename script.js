@@ -78,5 +78,49 @@ function renderCombos() {
   });
 }
 
+const MAX_SEATS = 6;
+const selectedSeats = new Map();
+
+function updateSeatSummary() {
+  let count = 0;
+  let total = 0;
+  selectedSeats.forEach((info) => {
+    count += info.places;
+    total += info.price;
+  });
+  document.getElementById('selected-seats').textContent =
+    selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : 'Chưa chọn ghế';
+  document.getElementById('seat-count').textContent = count + '/' + MAX_SEATS;
+  document.getElementById('total').textContent = '$' + total;
+}
+
+function onSeatClick(event) {
+  const seat = event.target.closest('.seat');
+  if (!seat || seat.classList.contains('booked')) return;
+
+  const code = seat.dataset.seat;
+  const message = document.getElementById('message');
+
+  if (selectedSeats.has(code)) {
+    selectedSeats.delete(code);
+    seat.classList.remove('selected');
+    message.textContent = '';
+  } else {
+    const places = seat.classList.contains('couple') ? 2 : 1;
+    let count = 0;
+    selectedSeats.forEach((info) => { count += info.places; });
+    if (count + places > MAX_SEATS) {
+      message.textContent = 'Tối đa 6 ghế mỗi lượt';
+      return;
+    }
+    const price = parseInt(seat.querySelector('small').textContent.slice(1), 10);
+    selectedSeats.set(code, { places, price });
+    seat.classList.add('selected');
+    message.textContent = '';
+  }
+  updateSeatSummary();
+}
+
 renderSeatMap();
 renderCombos();
+document.getElementById('seat-map').addEventListener('click', onSeatClick);
