@@ -41,3 +41,24 @@
 - Done when: Chạy đủ kịch bản trình bày (chọn hai ghế trống và một combo, xem tổng tiền, xác nhận, bấm lại hai ghế vừa đặt không chọn được) và mọi thứ nhìn rõ ràng, giống ảnh mẫu. Năm trạng thái ghế dễ phân biệt, thông báo lỗi và thành công có màu khác nhau, mọi số tiền có định dạng `$`. Không dùng thư viện ngoài.
 - Files touched: `style.css`, `index.html`
 - Order: làm sau task 4 (có thể làm song song với task 5 nếu chỉ sửa `style.css`).
+
+## 7. Màn hình chọn thành phố và phòng có banner
+
+- What to do: Thêm màn hình đầu tiên, hiện trước sơ đồ ghế. Ở trên cùng là banner ngang (ảnh lưu trong `images/`) với chữ "Your Name" đè lên ảnh, có lớp tối mờ để chữ dễ đọc. Bên dưới là hàng nút thành phố Nhật (Tokyo, Osaka, Kyoto, Nagoya, Sapporo) và hàng nút phòng (Room A, Room B, Room C, Room D). Mỗi hàng chỉ chọn một nút: nút đang chọn màu cam, nút còn lại viền cam nền trắng. Mặc định chọn Tokyo và Room A. Có nút "Tiếp tục" để ẩn màn hình chọn và hiện màn hình ghế hiện có. Chuyển màn hình bằng ẩn/hiện, không dùng thư viện ngoài.
+- Done when: Mở `index.html` thấy banner có chữ "Your Name", 5 thành phố Nhật và 4 phòng, chưa thấy sơ đồ ghế. Bấm một thành phố thì chỉ thành phố đó sáng cam, các thành phố khác trở lại viền cam; phòng hoạt động tương tự. Bấm "Tiếp tục" thì hiện sơ đồ ghế, và chọn ghế, combo, xác nhận vẫn chạy như cũ. Không có lỗi trong console.
+- Files touched: `index.html`, `style.css`, `script.js`, một ảnh banner trong `images/`
+- Order: làm sau task 6.
+
+## 8. Quay lại và lưu ghế theo từng phòng
+
+- What to do: Màn hình ghế hiện dòng "Your Name – Thành phố – Phòng" theo lựa chọn và nút "← Quay lại" để về màn hình chọn. Ghế đã đặt lưu riêng theo từng phòng, khóa localStorage `bookedSeats:<thành phố>:<phòng>`. Phòng chưa có dữ liệu thì dùng danh sách ghế đã đặt mẫu ở task 1. Khi quay lại, ghế đang chọn dở và số lượng combo bị xóa.
+- Done when: Chọn Tokyo, Room A, đặt F1 và F2. Quay lại và chọn Osaka hoặc Room B thì F1 và F2 vẫn trống. Quay lại Tokyo, Room A thì F1 và F2 vẫn đã đặt; tải lại trang (F5) thì vẫn đã đặt. Dòng "Your Name – Thành phố – Phòng" hiện đúng lựa chọn. Các quy tắc cũ vẫn chạy: tối đa 6 chỗ, chặn ghế trống lẻ, combo, tổng tiền.
+- Files touched: `script.js`, `index.html`, `style.css`
+- Order: làm sau task 7.
+
+## 9. Chỉnh sửa giao diện và kiểm tra toàn diện
+
+- What to do: Chỉnh giao diện hai màn hình (màn hình chọn thành phố/phòng và màn hình ghế) cho thống nhất về màu sắc, khoảng cách, cỡ chữ và kích thước nút, hiển thị gọn trên cả cửa sổ rộng lẫn hẹp. Sau đó chạy kiểm tra toàn diện toàn bộ ứng dụng theo các kịch bản của task 1–8 và sửa lỗi nhỏ tìm thấy. Không thêm chức năng mới, không đổi quy tắc đặt ghế.
+- Done when: Chạy đủ các kịch bản: chọn thành phố và phòng, vào màn hình ghế, chọn/bỏ chọn ghế, giới hạn 6 chỗ, ghế đôi tính 2 chỗ, chọn combo, tổng tiền đúng, chặn ghế trống lẻ (F1+F3, F2, G5 bị chặn; F1+F2+F3, F8 đặt được), xác nhận đặt ghế, quay lại và đổi phòng (ghế đặt ở phòng này không xuất hiện ở phòng khác), tải lại trang vẫn giữ ghế đã đặt. Mọi kịch bản cho kết quả đúng, không có lỗi trong console, mọi số tiền có định dạng `$`, hai màn hình nhìn thống nhất và rõ ràng.
+- Files touched: `style.css`, `index.html`, `script.js` (chỉ để sửa lỗi nhỏ tìm thấy khi kiểm tra)
+- Order: làm cuối cùng, sau task 8.
