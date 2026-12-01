@@ -2,42 +2,42 @@
 
 ## 1. Khung ứng dụng và sơ đồ ghế hiển thị được
 
-- What to do: Tạo `index.html`, `style.css`, `script.js` chạy trực tiếp bằng cách mở file trong trình duyệt. Vẽ thanh "MÀN HÌNH", sơ đồ 5 hàng (A–E) × 8 ghế có mã ghế và nhãn hàng, chú thích ba trạng thái, cùng khung "Ghế đã chọn", tổng tiền 0đ và nút "Xác nhận đặt ghế" (chưa có chức năng).
-- Done when: Mở `index.html` thấy đủ 40 ghế mã A1–E8 màu xanh lá kèm 💺, thanh "MÀN HÌNH", phần chú thích 3 trạng thái, tổng tiền 0đ, và nút "Xác nhận đặt ghế" đang bị vô hiệu hóa. Không có lỗi trong console.
+- What to do: Tạo `index.html`, `style.css`, `script.js` chạy trực tiếp bằng cách mở file trong trình duyệt. Vẽ bố cục hai cột trên nền sáng. Cột trái: thanh "Màn hình", sơ đồ ghế hàng A–I (mỗi hàng 10 ghế) và hàng J (5 ghế đôi J1-J2 … J9-J10), mỗi ghế ghi mã và giá nhỏ ở góc, chú thích 5 trạng thái. Cột phải: khung "Chọn combo" (3 thẻ, tạm chưa có chức năng), khung "Ghế đã chọn: Chưa chọn ghế", tổng tiền $0 và nút "Xác nhận đặt ghế" (chưa có chức năng). Ở bước này tô sẵn màu theo loại ghế và trạng thái đã đặt ban đầu (dữ liệu viết cứng trong code, chưa lưu localStorage).
+- Done when: Mở `index.html` thấy đủ ghế A1–I10 và 5 ghế đôi hàng J; giá hiển thị đúng ($5 hàng A, B, F–I; $7 hàng C–E; $10 ghế đôi); ghế VIP C5 và D9 màu cam; ghế đôi màu hồng hoặc xám nếu đã đặt; ghế thường còn trống xanh lá; các ghế đã đặt ban đầu (A–E trừ C5/D9, F6, F7, F9, G7, H7, H8, I5, I7, J5-J6, J7-J8, J9-J10) màu xám đậm. Thấy thanh "Màn hình", chú thích 5 trạng thái, khung "Chọn combo" với 3 combo, "Chưa chọn ghế", tổng tiền $0, và nút "Xác nhận đặt ghế" đang bị vô hiệu hóa. Không có lỗi trong console.
 - Files touched: `index.html`, `style.css`, `script.js`
+- Order: làm đầu tiên.
 
-## 2. Chọn ghế, chọn loại vé và tính tổng tiền
+## 2. Chọn ghế và tính tổng tiền
 
-- What to do: Bấm ghế trống để chọn hoặc bỏ chọn (đổi sang vàng ✅). Ghế đang chọn hiện trong bảng "Ghế đã chọn" với ô chọn loại vé (Người lớn 80.000đ / Sinh viên 60.000đ / Trẻ em 50.000đ, mặc định Người lớn). Tổng tiền và số ghế (x/6) cập nhật ngay. Giới hạn tối đa 6 ghế.
-- Done when: Bấm A1 và A2 thì cả hai chuyển vàng, xuất hiện trong bảng và tổng tiền là 160.000đ. Đổi A2 sang Trẻ em thì tổng thành 130.000đ. Bấm lại A1 thì A1 trở về xanh và tổng còn 50.000đ. Chọn đủ 6 ghế rồi bấm ghế thứ 7 thì không có gì thay đổi và hiện thông báo "Tối đa 6 ghế mỗi lượt".
+- What to do: Bấm ghế còn trống để chọn hoặc bỏ chọn (ghế đang chọn có viền xanh đen). Mã ghế đang chọn hiện trong "Ghế đã chọn", tổng tiền và số ghế (x/6) cập nhật ngay theo giá từng loại ghế. Ghế đôi tính 2 chỗ. Giới hạn tối đa 6 chỗ. Ghế đã đặt bấm không có tác dụng.
+- Done when: Chọn F1 và F2: cả hai có viền chọn, "Ghế đã chọn" ghi F1, F2, tổng $10. Bấm C5 (VIP) thì tổng thành $17. Bấm lại F1 thì F1 trở về bình thường và tổng còn $12. Bấm ghế đôi J1-J2 thì tính 2 chỗ và cộng $10. Chọn đủ 6 chỗ rồi bấm thêm ghế thì không đổi gì và hiện thông báo "Tối đa 6 ghế mỗi lượt". Bấm ghế đã đặt (ví dụ A1) thì không có phản ứng.
 - Files touched: `script.js`, `style.css`, `index.html`
 - Order: làm sau task 1.
 
-## 3. Xác nhận đặt ghế và lưu bằng localStorage
+## 3. Chọn combo bắp nước
 
-- What to do: Nút "Xác nhận đặt ghế" chỉ bật khi có ít nhất 1 ghế đang chọn. Khi bấm, các ghế đang chọn chuyển sang "đã đặt" (xám ❌, không chọn được), bảng "Ghế đã chọn" được làm trống, tổng tiền về 0đ và hiện thông báo thành công kèm số tiền. Lưu ghế đã đặt vào localStorage. Lần mở đầu tiên có sẵn 8 ghế đã đặt.
-- Done when: Lần mở đầu tiên có 8 ghế xám ❌ sẵn. Chọn hai ghế trống, xác nhận, thấy thông báo thành công và hai ghế chuyển xám. Bấm lại hai ghế đó thì không có phản ứng. Tải lại trang (F5) thì các ghế đã đặt vẫn còn xám, còn ghế đang chọn dở thì không được giữ.
+- What to do: Mỗi combo có nút - và + cùng số lượng bắt đầu từ 0, không xuống dưới 0. Giá: Popcorn Sweet - Pepsi $4, Popcorn Sweet - Coca $4, Couple Sweet - Crush $6. Tổng tiền bằng tiền ghế cộng tiền combo và cập nhật ngay.
+- Done when: Bấm + ở Pepsi hai lần thì số lượng là 2 và tổng tăng $8. Bấm + ở Crush một lần thì tổng tăng thêm $6. Bấm - khi số lượng đang 0 thì vẫn là 0. Khi đã chọn F1 ($5) và 1 Pepsi ($4) thì tổng là $9. Nút "Xác nhận đặt ghế" vẫn bị vô hiệu hóa nếu chỉ chọn combo mà chưa chọn ghế.
 - Files touched: `script.js`, `style.css`, `index.html`
 - Order: làm sau task 2.
 
-## 4. Chặn để lại ghế trống lẻ trong hàng
+## 4. Xác nhận đặt ghế và lưu bằng localStorage
 
-- What to do: Khi bấm "Xác nhận đặt ghế", kiểm tra từng hàng: nếu lựa chọn khiến đúng 1 ghế trống bị kẹp giữa hai ghế đã đặt/đang chọn, hoặc nằm giữa ghế đã đặt/đang chọn và mép hàng, thì không đặt và hiện thông báo nêu rõ hàng và ghế bị trống lẻ.
-- Done when: Chọn A1 và A3 (A2 trống bị kẹp) rồi xác nhận thì không đặt được và thông báo nêu ghế A2 ở hàng A. Chọn A2 thì A1 trống lẻ ở mép nên cũng bị chặn. Chọn A1, A2, A3 thì đặt được bình thường. Sau khi chặn, các ghế đang chọn vẫn giữ nguyên để người dùng sửa.
-- Files touched: `script.js`
+- What to do: Nút "Xác nhận đặt ghế" chỉ bật khi có ít nhất 1 ghế đang chọn. Khi bấm, các ghế đang chọn chuyển sang "đã đặt" (xám đậm, không chọn được), "Ghế đã chọn" trở về "Chưa chọn ghế", số lượng combo về 0, tổng tiền về $0 và hiện thông báo thành công kèm số tiền. Lưu ghế đã đặt vào localStorage. Lần mở đầu tiên dùng danh sách ghế đã đặt mẫu ở task 1.
+- Done when: Lần mở đầu tiên có sẵn các ghế đã đặt mẫu. Chọn F1, F2 và 1 Pepsi, xác nhận, thấy thông báo thành công với $14 và F1, F2 chuyển xám đậm. Bấm lại F1, F2 thì không có phản ứng. Tải lại trang (F5) thì F1, F2 vẫn còn xám, còn ghế đang chọn dở và số lượng combo thì không được giữ.
+- Files touched: `script.js`, `style.css`, `index.html`
 - Order: làm sau task 3.
 
-## 5. Hoàn thiện giao diện và thông báo
+## 5. Chặn để lại ghế trống lẻ trong hàng
 
-- What to do: Chỉnh bố cục cho gọn và dễ đọc (sơ đồ ghế, bảng "Ghế đã chọn", tổng tiền, nút xác nhận), thống nhất màu sắc và emoji, định dạng tiền theo kiểu `80.000đ`, vùng thông báo hiển thị rõ cảnh báo và thành công. Chỉ chỉnh giao diện, không đổi quy tắc.
-- Done when: Chạy đủ kịch bản trình bày (chọn hai ghế trống và loại vé, xem tổng tiền, xác nhận, bấm lại hai ghế vừa đặt không chọn được) và mọi thứ nhìn rõ ràng. Ba trạng thái ghế dễ phân biệt, thông báo lỗi và thành công có màu khác nhau, mọi số tiền có định dạng `.000đ`. Không dùng hình ảnh hay thư viện ngoài.
+- What to do: Khi bấm "Xác nhận đặt ghế", kiểm tra từng hàng ghế đơn (A–I): nếu lựa chọn khiến đúng 1 ghế trống bị kẹp giữa hai ghế đã đặt/đang chọn, hoặc nằm giữa ghế đã đặt/đang chọn và mép hàng, thì không đặt và hiện thông báo nêu rõ hàng và ghế bị trống lẻ. Hàng ghế đôi J không áp dụng.
+- Done when: Chọn F1 và F3 (F2 trống bị kẹp) rồi xác nhận thì không đặt được và thông báo nêu ghế F2 ở hàng F. Chọn F2 thì F1 trống lẻ ở mép nên cũng bị chặn. Chọn F1, F2, F3 thì đặt được bình thường. Chọn F8 thì F9 đã đặt nên F8 không để lại ghế trống lẻ và đặt được. Chọn G5 thì G6 trống lẻ giữa G5 và G7 (đã đặt) nên bị chặn, thông báo nêu ghế G6 ở hàng G. Sau khi chặn, các ghế đang chọn vẫn giữ nguyên để người dùng sửa.
+- Files touched: `script.js`
+- Order: làm sau task 4.
+
+## 6. Hoàn thiện giao diện và thông báo
+
+- What to do: Chỉnh giao diện khớp ảnh mẫu (bố cục hai cột, kích thước và khoảng cách ghế, thẻ combo, khung tổng kết, nút xác nhận), thống nhất màu sắc, định dạng tiền theo kiểu `$5`, vùng thông báo hiển thị rõ cảnh báo và thành công bằng hai màu khác nhau. Chỉ chỉnh giao diện, không đổi quy tắc.
+- Done when: Chạy đủ kịch bản trình bày (chọn hai ghế trống và một combo, xem tổng tiền, xác nhận, bấm lại hai ghế vừa đặt không chọn được) và mọi thứ nhìn rõ ràng, giống ảnh mẫu. Năm trạng thái ghế dễ phân biệt, thông báo lỗi và thành công có màu khác nhau, mọi số tiền có định dạng `$`. Không dùng thư viện ngoài.
 - Files touched: `style.css`, `index.html`
-- Order: làm sau task 3 (có thể làm song song với task 4 nếu chỉ sửa `style.css`).
-
----
-
-Bước tiếp theo:
-
-- Đưa `docs/tasks.md` vào một PR để cả nhóm đọc.
-- Sau khi PR được merge, dùng `/create-issues` để biến mỗi task thành một GitHub Issue.
-- Mỗi người bắt đầu một task bằng `/start-task`, lệnh này sẽ gán Issue cho bạn.
+- Order: làm sau task 4 (có thể làm song song với task 5 nếu chỉ sửa `style.css`).
