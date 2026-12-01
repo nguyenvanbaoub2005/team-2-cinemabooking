@@ -144,8 +144,33 @@ function onSeatClick(event) {
   updateSeatSummary();
 }
 
+function findIsolatedSeats() {
+  const found = [];
+  SINGLE_ROWS.forEach((rowLabel) => {
+    const taken = (n) => {
+      const code = rowLabel + n;
+      return bookedSeats.has(code) || selectedSeats.has(code);
+    };
+    for (let n = 1; n <= SEATS_PER_ROW; n++) {
+      if (taken(n)) continue;
+      const leftTaken = n === 1 || taken(n - 1);
+      const rightTaken = n === SEATS_PER_ROW || taken(n + 1);
+      const nearSelected = selectedSeats.has(rowLabel + (n - 1)) || selectedSeats.has(rowLabel + (n + 1));
+      if (leftTaken && rightTaken && nearSelected) found.push({ row: rowLabel, code: rowLabel + n });
+    }
+  });
+  return found;
+}
+
 function onConfirm() {
   if (!selectedSeats.size) return;
+  const isolated = findIsolatedSeats();
+  if (isolated.length) {
+    document.getElementById('message').textContent =
+      'Không thể đặt: ' + isolated.map((s) => 'ghế ' + s.code + ' ở hàng ' + s.row).join(', ') +
+      ' bị trống lẻ';
+    return;
+  }
   const total = document.getElementById('total').textContent;
   selectedSeats.forEach((info, code) => {
     bookedSeats.add(code);
