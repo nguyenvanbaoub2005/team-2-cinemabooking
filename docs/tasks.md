@@ -55,3 +55,10 @@
 - Done when: Chọn Tokyo, Room A, đặt F1 và F2. Quay lại và chọn Osaka hoặc Room B thì F1 và F2 vẫn trống. Quay lại Tokyo, Room A thì F1 và F2 vẫn đã đặt; tải lại trang (F5) thì vẫn đã đặt. Dòng "Your Name – Thành phố – Phòng" hiện đúng lựa chọn. Các quy tắc cũ vẫn chạy: tối đa 6 chỗ, chặn ghế trống lẻ, combo, tổng tiền.
 - Files touched: `script.js`, `index.html`, `style.css`
 - Order: làm sau task 7.
+
+## 9. Chỉnh sửa giao diện và kiểm tra toàn diện
+
+- What to do: Chỉnh giao diện hai màn hình (màn hình chọn thành phố/phòng và màn hình ghế) cho thống nhất về màu sắc, khoảng cách, cỡ chữ và kích thước nút, hiển thị gọn trên cả cửa sổ rộng lẫn hẹp. Sau đó chạy kiểm tra toàn diện toàn bộ ứng dụng theo các kịch bản của task 1–8 và sửa lỗi nhỏ tìm thấy. Không thêm chức năng mới, không đổi quy tắc đặt ghế.
+- Done when: Chạy đủ các kịch bản: chọn thành phố và phòng, vào màn hình ghế, chọn/bỏ chọn ghế, giới hạn 6 chỗ, ghế đôi tính 2 chỗ, chọn combo, tổng tiền đúng, chặn ghế trống lẻ (F1+F3, F2, G5 bị chặn; F1+F2+F3, F8 đặt được), xác nhận đặt ghế, quay lại và đổi phòng (ghế đặt ở phòng này không xuất hiện ở phòng khác), tải lại trang vẫn giữ ghế đã đặt. Mọi kịch bản cho kết quả đúng, không có lỗi trong console, mọi số tiền có định dạng `$`, hai màn hình nhìn thống nhất và rõ ràng.
+- Files touched: `style.css`, `index.html`, `script.js` (chỉ để sửa lỗi nhỏ tìm thấy khi kiểm tra)
+- Order: làm cuối cùng, sau task 8.
