@@ -66,20 +66,31 @@ function renderSeatMap() {
 
 function renderCombos() {
   const list = document.getElementById('combo-list');
-  COMBOS.forEach((combo) => {
+  COMBOS.forEach((combo, index) => {
     const item = document.createElement('div');
     item.className = 'combo';
     item.innerHTML =
       '<img src="' + combo.image + '" alt="' + combo.name + '">' +
       '<div class="combo-info"><div class="combo-name">' + combo.name + '</div>' +
       '<div class="combo-price">$' + combo.price + '</div></div>' +
-      '<div class="qty"><button type="button">-</button><span>0</span><button type="button">+</button></div>';
+      '<div class="qty"><button type="button" data-delta="-1">-</button>' +
+      '<span class="qty-value">0</span>' +
+      '<button type="button" data-delta="1">+</button></div>';
+    item.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = comboQty[index] + parseInt(btn.dataset.delta, 10);
+        comboQty[index] = Math.max(0, next);
+        item.querySelector('.qty-value').textContent = comboQty[index];
+        updateSeatSummary();
+      });
+    });
     list.appendChild(item);
   });
 }
 
 const MAX_SEATS = 6;
 const selectedSeats = new Map();
+const comboQty = COMBOS.map(() => 0);
 
 function updateSeatSummary() {
   let count = 0;
@@ -88,6 +99,7 @@ function updateSeatSummary() {
     count += info.places;
     total += info.price;
   });
+  COMBOS.forEach((combo, i) => { total += combo.price * comboQty[i]; });
   document.getElementById('selected-seats').textContent =
     selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : 'Chưa chọn ghế';
   document.getElementById('seat-count').textContent = count + '/' + MAX_SEATS;
