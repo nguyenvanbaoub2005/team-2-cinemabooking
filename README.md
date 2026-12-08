@@ -1,25 +1,38 @@
-# Ứng dụng đặt ghế rạp chiếu phim
+# 映画館座席予約アプリ
 
-- Nhóm 2: Trà Anh Thơ, Nguyễn Văn Bảo
-- Chủ đề: Đặt ghế rạp chiếu phim cho một suất chiếu.
-- Khách hàng: Rạp chiếu phim.
-- Mục tiêu: Giúp khách chọn ghế còn trống, chọn loại vé cho từng ghế, xem tổng tiền và xác nhận đặt ghế.
+- チーム2: Trà Anh Thơ、Nguyễn Văn Bảo
+- テーマ: 映画館の座席とコンボ(ポップコーン・ドリンク)のオンライン予約
+- 対象ユーザー: 映画館の利用者
+- 目的: 劇場・スクリーン・日付・時間を選び、空いている座席とコンボを選んで、合計金額を確認し、支払いまで完了できるようにする。
 
-## Cách chạy
+## 実行方法
 
-Nhấp chuột phải vào `index.html` → Open In Browser
+`index.html` を右クリック → Open In Browser(ブラウザで開く)
 
-## Thao tác trình bày Buổi 5
+外部ライブラリは使用していません。
 
-1. Mở `index.html` trên trình duyệt từ nhánh `main`.
-2. Chọn hai ghế còn trống sao cho không để lại một ghế trống lẻ trong hàng.
-3. Chọn vé Người lớn cho một ghế và vé Sinh viên cho ghế còn lại. Kiểm tra tổng tiền hiển thị là **140.000đ**.
-4. Bấm **Xác nhận đặt ghế**. Kiểm tra cả hai ghế chuyển sang trạng thái **Đã đặt** và không thể chọn lại.
-5. Tải lại trang. Kiểm tra cả hai ghế vẫn ở trạng thái **Đã đặt**.
+## 主な機能
 
-## Cách làm việc
+- **上映選択画面**: 「Your Name」のバナーの下で、劇場(TOHO 新宿・梅田・京都・名古屋・札幌)、スクリーン(Room A〜D)、日付(今日から7日間)、時間(10:00 / 13:00 / 16:00 / 19:00 / 22:00)を選ぶ。日付を選ぶと時間の行が表示され、時間を選ぶと「続ける」ボタンが押せる。
+- **座席選択画面**: 一般席、VIP席、カップル席(2席分)を選択できる。予約済みの座席は選べない。1回の予約は最大6席まで。
+- **1席だけ空く席の禁止**: 予約によって列の中に1席だけ空席が残る場合は、予約できない。
+- **コンボ選択**: コンボごとに数量を増減でき、合計金額に反映される。
+- **請求書と支払い**: 「座席の予約を確認」で請求書を表示し、「支払う」で予約を確定する。
+- **上映ごとの保存**: 予約済みの座席は、劇場・スクリーン・日付・時間ごとに `localStorage` へ保存され、ページを再読み込みしても保持される。
+- **表示言語**: すべて日本語。日付は日本形式(例: `12月8日(火)`)。
 
-1. Yêu cầu nằm ở `docs/requirements.md`, task nằm ở `docs/tasks.md`
-2. Dùng `/create-issues` để chuyển các task thành Issue trên GitHub
-3. **Khi bắt đầu một task, dùng `/start-task`** (bạn sẽ trở thành người phụ trách Issue đó và một nhánh mới sẽ được tạo)
-4. Ghi `Closes #số` trong phần mô tả của PR. Khi PR được merge vào main, Issue sẽ tự đóng
+## 動作確認の手順
+
+1. `index.html` をブラウザで開く。バナー、劇場5件、スクリーン4件、日付7件が表示され、座席表はまだ表示されないことを確認する。
+2. 劇場とスクリーンをクリックし、選んだボタンだけがオレンジ色になることを確認する。
+3. 日付をクリックして時間の行を表示し、時間を選んで「続ける」を押す。
+4. 空いている座席を2席選び、合計金額が正しいことを確認する。
+5. 「座席の予約を確認」→「支払う」を押す。2席が「予約済み」になり、選べなくなることを確認する。
+6. ページを再読み込みし、同じ上映を選ぶ。2席が「予約済み」のままであること、別の上映では空席のままであることを確認する。
+
+## 作業の進め方
+
+1. 要件は `docs/requirements.md`、タスクは `docs/tasks.md` にある。
+2. `/create-issues` で、タスクを GitHub の Issue に変換する。
+3. **タスクを始めるときは `/start-task` を使う**(自分がその Issue の担当者になり、新しいブランチが作られる)。
+4. PR の説明に `Closes #番号` と書く。PR が main にマージされると、Issue は自動的にクローズされる。
