@@ -197,3 +197,45 @@ renderSeatMap();
 renderCombos();
 document.getElementById('confirm-btn').addEventListener('click', onConfirm);
 document.getElementById('seat-map').addEventListener('click', onSeatClick);
+
+document.querySelectorAll('.options').forEach((group) => {
+  group.addEventListener('click', (event) => {
+    const btn = event.target.closest('.option');
+    if (!btn) return;
+    group.querySelectorAll('.option').forEach((o) => o.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+document.getElementById('continue-btn').addEventListener('click', () => {
+  document.getElementById('select-screen').hidden = true;
+  document.getElementById('seat-screen').hidden = false;
+});
+
+const TIMES = ['10:00', '13:00', '16:00', '19:00', '22:00'];
+const dateOptions = document.getElementById('date-options');
+const timeOptions = document.getElementById('time-options');
+const continueBtn = document.getElementById('continue-btn');
+
+function addOption(group, text) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'option';
+  btn.textContent = text;
+  group.appendChild(btn);
+}
+
+for (let i = 0; i < 7; i++) {
+  const d = new Date();
+  d.setDate(d.getDate() + i);
+  addOption(dateOptions, d.getDate() + '/' + (d.getMonth() + 1));
+}
+TIMES.forEach((t) => addOption(timeOptions, t));
+
+dateOptions.addEventListener('click', (event) => {
+  if (!event.target.closest('.option')) return;
+  timeOptions.hidden = false;
+});
+timeOptions.addEventListener('click', (event) => {
+  if (!event.target.closest('.option')) return;
+  continueBtn.disabled = false;
+});
