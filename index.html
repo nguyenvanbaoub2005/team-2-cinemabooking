@@ -7,7 +7,32 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
+  <section id="select-screen" class="select-screen">
+    <div class="banner">
+      <img src="images/Screenshot%202026-12-01%20at%2016.58.59.png" alt="Banner">
+      <h1>Your Name</h1>
+    </div>
+    <div class="select-body">
+      <div id="city-options" class="options" data-group="city">
+        <button type="button" class="option active">TOHO Shinjuku</button>
+        <button type="button" class="option">TOHO Umeda</button>
+        <button type="button" class="option">TOHO Kyoto</button>
+        <button type="button" class="option">TOHO Nagoya</button>
+        <button type="button" class="option">TOHO Sapporo</button>
+      </div>
+      <div id="room-options" class="options" data-group="room">
+        <button type="button" class="option active">Room A</button>
+        <button type="button" class="option">Room B</button>
+        <button type="button" class="option">Room C</button>
+        <button type="button" class="option">Room D</button>
+      </div>
+      <div id="date-options" class="options"></div>
+      <div id="time-options" class="options" hidden></div>
+      <button id="continue-btn" type="button" disabled>Tiếp tục</button>
+    </div>
+  </section>
+
+  <main id="seat-screen" class="app" hidden>
     <section class="theater">
       <div class="screen">Màn hình</div>
       <div id="seat-map" class="seat-map"></div>
