@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đặt ghế rạp chiếu phim</title>
+  <title>映画館座席予約</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,62 +28,62 @@
       </div>
       <div id="date-options" class="options"></div>
       <div id="time-options" class="options" hidden></div>
-      <button id="continue-btn" type="button" disabled>Tiếp tục</button>
+      <button id="continue-btn" type="button" disabled>続ける</button>
     </div>
   </section>
 
   <main id="seat-screen" class="app" hidden>
     <section class="theater">
       <div class="show-info">
-        <button id="back-btn" type="button">← Quay lại</button>
+        <button id="back-btn" type="button">← 戻る</button>
         <div id="show-info-text"></div>
       </div>
-      <div class="screen">Màn hình</div>
+      <div class="screen">スクリーン</div>
       <div id="seat-map" class="seat-map"></div>
 
       <ul class="legend">
-        <li><span class="dot standard"></span> Ghế thường</li>
-        <li><span class="dot vip"></span> Ghế VIP</li>
-        <li><span class="dot couple"></span> Ghế đôi</li>
-        <li><span class="dot booked"></span> Đã đặt</li>
-        <li><span class="dot selected"></span> Đang chọn</li>
+        <li><span class="dot standard"></span> 一般席</li>
+        <li><span class="dot vip"></span> VIP席</li>
+        <li><span class="dot couple"></span> カップル席</li>
+        <li><span class="dot booked"></span> 予約済み</li>
+        <li><span class="dot selected"></span> 選択中</li>
       </ul>
     </section>
 
     <aside class="sidebar">
       <div class="card">
-        <h2>Chọn combo</h2>
+        <h2>コンボを選ぶ</h2>
         <div id="combo-list" class="combo-list"></div>
       </div>
 
       <div class="card">
         <div class="summary-row">
           <div>
-            <div class="label">Ghế đã chọn:</div>
-            <div id="selected-seats" class="sub">Chưa chọn ghế</div>
+            <div class="label">選択した座席:</div>
+            <div id="selected-seats" class="sub">座席が未選択です</div>
             <div id="seat-count" class="sub">0/6</div>
           </div>
           <div class="right">
-            <div class="label">Tổng tiền:</div>
+            <div class="label">合計金額:</div>
             <div id="total" class="total">$0</div>
           </div>
         </div>
-        <button id="confirm-btn" type="button" disabled>Xác nhận đặt ghế</button>
+        <button id="confirm-btn" type="button" disabled>座席の予約を確認</button>
         <div id="message" class="message" role="status"></div>
       </div>
     </aside>
   </main>
   <section id="invoice-screen" class="modal-overlay" hidden>
     <div class="card modal">
-      <h2>Hóa đơn</h2>
+      <h2>請求書</h2>
       <div id="invoice-show"></div>
       <div id="invoice-seats"></div>
       <div id="invoice-combos"></div>
       <div id="invoice-total" class="total"></div>
-      <button id="pay-btn" type="button">Thanh toán</button>
-      <button id="invoice-cancel-btn" type="button">Hủy</button>
+      <button id="pay-btn" type="button">支払う</button>
+      <button id="invoice-cancel-btn" type="button">キャンセル</button>
       <div id="pay-message" class="message" role="status"></div>
-      <button id="return-btn" type="button" hidden>Quay về</button>
+      <button id="return-btn" type="button" hidden>戻る</button>
     </div>
   </section>
   <script src="script.js"></script>

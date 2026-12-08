@@ -112,7 +112,7 @@ function updateSeatSummary() {
   });
   COMBOS.forEach((combo, i) => { total += combo.price * comboQty[i]; });
   document.getElementById('selected-seats').textContent =
-    selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : 'Chưa chọn ghế';
+    selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : '座席が未選択です';
   document.getElementById('seat-count').textContent = count + '/' + MAX_SEATS;
   document.getElementById('total').textContent = '$' + total;
   document.getElementById('confirm-btn').disabled = selectedSeats.size === 0;
@@ -139,7 +139,7 @@ function onSeatClick(event) {
     let count = 0;
     selectedSeats.forEach((info) => { count += info.places; });
     if (count + places > MAX_SEATS) {
-      showMessage('Tối đa 6 ghế mỗi lượt', 'error');
+      showMessage('1回の予約は最大6席までです', 'error');
       return;
     }
     const price = parseInt(seat.querySelector('small').textContent.slice(1), 10);
@@ -173,8 +173,8 @@ function onConfirm() {
   const isolated = findIsolatedSeats();
   if (isolated.length) {
     showMessage(
-      'Không thể đặt: ' + isolated.map((s) => 'ghế ' + s.code + ' ở hàng ' + s.row).join(', ') +
-      ' bị trống lẻ',
+      '予約できません: ' + isolated.map((s) => s.row + '列の ' + s.code + ' 席').join('、') +
+      ' が1席だけ空いてしまいます',
       'error'
     );
     return;
@@ -195,10 +195,10 @@ function onConfirm() {
     total,
   };
   document.getElementById('invoice-show').textContent = ['Your Name'].concat(currentShow).join(' – ');
-  document.getElementById('invoice-seats').textContent = 'Ghế: ' + pendingInvoice.seats.join(', ');
-  document.getElementById('invoice-combos').textContent = 'Combo: ' + (combos.length
-    ? combos.map((c) => c.name + ' x' + c.qty).join(', ') : 'Không');
-  document.getElementById('invoice-total').textContent = 'Tổng tiền: $' + total;
+  document.getElementById('invoice-seats').textContent = '座席: ' + pendingInvoice.seats.join(', ');
+  document.getElementById('invoice-combos').textContent = 'コンボ: ' + (combos.length
+    ? combos.map((c) => c.name + ' x' + c.qty).join(', ') : 'なし');
+  document.getElementById('invoice-total').textContent = '合計金額: $' + total;
   document.getElementById('pay-message').textContent = '';
   document.getElementById('pay-message').className = 'message';
   document.getElementById('pay-btn').hidden = false;
@@ -233,7 +233,7 @@ document.getElementById('pay-btn').addEventListener('click', () => {
   localStorage.setItem('invoices', JSON.stringify(invoices));
   pendingInvoice = null;
   const msg = document.getElementById('pay-message');
-  msg.textContent = 'Thanh toán thành công!';
+  msg.textContent = '支払いが完了しました!';
   msg.className = 'message success';
   document.getElementById('pay-btn').hidden = true;
   document.getElementById('invoice-cancel-btn').hidden = true;
@@ -304,7 +304,7 @@ function addOption(group, text) {
 for (let i = 0; i < 7; i++) {
   const d = new Date();
   d.setDate(d.getDate() + i);
-  addOption(dateOptions, d.getDate() + '/' + (d.getMonth() + 1));
+  addOption(dateOptions, (d.getMonth() + 1) + '月' + d.getDate() + '日(' + '日月火水木金土'[d.getDay()] + ')');
 }
 TIMES.forEach((t) => addOption(timeOptions, t));
 
