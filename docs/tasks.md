@@ -42,23 +42,30 @@
 - Files touched: `style.css`, `index.html`
 - Order: làm sau task 4 (có thể làm song song với task 5 nếu chỉ sửa `style.css`).
 
-## 7. Màn hình chọn thành phố và phòng có banner
+## 7. Màn hình chọn rạp, phòng, ngày và giờ có banner
 
-- What to do: Thêm màn hình đầu tiên, hiện trước sơ đồ ghế. Ở trên cùng là banner ngang (ảnh lưu trong `images/`) với chữ "Your Name" đè lên ảnh, có lớp tối mờ để chữ dễ đọc. Bên dưới là hàng nút thành phố Nhật (Tokyo, Osaka, Kyoto, Nagoya, Sapporo) và hàng nút phòng (Room A, Room B, Room C, Room D). Mỗi hàng chỉ chọn một nút: nút đang chọn màu cam, nút còn lại viền cam nền trắng. Mặc định chọn Tokyo và Room A. Có nút "Tiếp tục" để ẩn màn hình chọn và hiện màn hình ghế hiện có. Chuyển màn hình bằng ẩn/hiện, không dùng thư viện ngoài.
-- Done when: Mở `index.html` thấy banner có chữ "Your Name", 5 thành phố Nhật và 4 phòng, chưa thấy sơ đồ ghế. Bấm một thành phố thì chỉ thành phố đó sáng cam, các thành phố khác trở lại viền cam; phòng hoạt động tương tự. Bấm "Tiếp tục" thì hiện sơ đồ ghế, và chọn ghế, combo, xác nhận vẫn chạy như cũ. Không có lỗi trong console.
+- What to do: Thêm màn hình đầu tiên, hiện trước sơ đồ ghế. Ở trên cùng là banner ngang (ảnh lưu trong `images/`) với chữ "Your Name" đè lên ảnh, có lớp tối mờ để chữ dễ đọc. Bên dưới là hàng nút rạp ở Nhật (TOHO Shinjuku, TOHO Umeda, TOHO Kyoto, TOHO Nagoya, TOHO Sapporo), hàng nút phòng (Room A, Room B, Room C, Room D) và hàng nút 7 ngày kể từ hôm nay. Bấm một ngày thì hiện thêm hàng giờ chiếu (10:00, 13:00, 16:00, 19:00, 22:00). Mỗi hàng chỉ chọn một nút: nút đang chọn màu cam, nút còn lại viền cam nền trắng. Mặc định chọn TOHO Shinjuku và Room A; ngày và giờ chưa chọn. Có nút "Tiếp tục" (chỉ bấm được khi đã chọn giờ) để ẩn màn hình chọn và hiện màn hình ghế hiện có. Chuyển màn hình bằng ẩn/hiện, không dùng thư viện ngoài.
+- Done when: Mở `index.html` thấy banner có chữ "Your Name", 5 rạp ở Nhật, 4 phòng và 7 ngày, chưa thấy sơ đồ ghế và chưa thấy hàng giờ. Bấm một rạp thì chỉ rạp đó sáng cam, các rạp khác trở lại viền cam; phòng và ngày hoạt động tương tự. Bấm một ngày thì hiện hàng giờ chiếu, bấm một giờ thì chỉ giờ đó sáng cam. Nút "Tiếp tục" bị khóa đến khi chọn giờ. Bấm "Tiếp tục" thì hiện sơ đồ ghế, và chọn ghế, combo, xác nhận vẫn chạy như cũ. Không có lỗi trong console.
 - Files touched: `index.html`, `style.css`, `script.js`, một ảnh banner trong `images/`
 - Order: làm sau task 6.
 
 ## 8. Quay lại và lưu ghế theo từng phòng
 
-- What to do: Màn hình ghế hiện dòng "Your Name – Thành phố – Phòng" theo lựa chọn và nút "← Quay lại" để về màn hình chọn. Ghế đã đặt lưu riêng theo từng phòng, khóa localStorage `bookedSeats:<thành phố>:<phòng>`. Phòng chưa có dữ liệu thì dùng danh sách ghế đã đặt mẫu ở task 1. Khi quay lại, ghế đang chọn dở và số lượng combo bị xóa.
-- Done when: Chọn Tokyo, Room A, đặt F1 và F2. Quay lại và chọn Osaka hoặc Room B thì F1 và F2 vẫn trống. Quay lại Tokyo, Room A thì F1 và F2 vẫn đã đặt; tải lại trang (F5) thì vẫn đã đặt. Dòng "Your Name – Thành phố – Phòng" hiện đúng lựa chọn. Các quy tắc cũ vẫn chạy: tối đa 6 chỗ, chặn ghế trống lẻ, combo, tổng tiền.
+- What to do: Màn hình ghế hiện dòng "Your Name – Rạp – Phòng – Ngày – Giờ" theo lựa chọn và nút "← Quay lại" để về màn hình chọn. Ghế đã đặt lưu riêng theo từng suất chiếu (rạp, phòng, ngày, giờ), khóa localStorage `bookedSeats:<rạp>:<phòng>:<ngày>:<giờ>`. Suất chưa có dữ liệu thì dùng danh sách ghế đã đặt mẫu ở task 1. Khi quay lại, ghế đang chọn dở và số lượng combo bị xóa.
+- Done when: Chọn TOHO Shinjuku, Room A, một ngày và giờ 10:00, đặt F1 và F2. Quay lại và chọn TOHO Umeda, hoặc Room B, hoặc giờ khác thì F1 và F2 vẫn trống. Quay lại đúng suất ban đầu thì F1 và F2 vẫn đã đặt; tải lại trang (F5) thì vẫn đã đặt. Dòng "Your Name – Rạp – Phòng – Ngày – Giờ" hiện đúng lựa chọn. Các quy tắc cũ vẫn chạy: tối đa 6 chỗ, chặn ghế trống lẻ, combo, tổng tiền.
 - Files touched: `script.js`, `index.html`, `style.css`
 - Order: làm sau task 7.
 
-## 9. Chỉnh sửa giao diện và kiểm tra toàn diện
+## 9. Hóa đơn thanh toán và quay về màn hình chọn rạp/giờ
 
-- What to do: Chỉnh giao diện hai màn hình (màn hình chọn thành phố/phòng và màn hình ghế) cho thống nhất về màu sắc, khoảng cách, cỡ chữ và kích thước nút, hiển thị gọn trên cả cửa sổ rộng lẫn hẹp. Sau đó chạy kiểm tra toàn diện toàn bộ ứng dụng theo các kịch bản của task 1–8 và sửa lỗi nhỏ tìm thấy. Không thêm chức năng mới, không đổi quy tắc đặt ghế.
-- Done when: Chạy đủ các kịch bản: chọn thành phố và phòng, vào màn hình ghế, chọn/bỏ chọn ghế, giới hạn 6 chỗ, ghế đôi tính 2 chỗ, chọn combo, tổng tiền đúng, chặn ghế trống lẻ (F1+F3, F2, G5 bị chặn; F1+F2+F3, F8 đặt được), xác nhận đặt ghế, quay lại và đổi phòng (ghế đặt ở phòng này không xuất hiện ở phòng khác), tải lại trang vẫn giữ ghế đã đặt. Mọi kịch bản cho kết quả đúng, không có lỗi trong console, mọi số tiền có định dạng `$`, hai màn hình nhìn thống nhất và rõ ràng.
+- What to do: Ở màn hình ghế, bấm "Xác nhận đặt ghế" thì chưa đặt ngay mà hiện popup hóa đơn ở giữa màn hình (có lớp nền mờ bên dưới) gồm suất chiếu (Your Name, rạp, phòng, ngày, giờ), ghế đã chọn, combo và tổng tiền. Bấm "Thanh toán" thì lưu ghế đã đặt vào localStorage theo suất chiếu (như task 8), lưu hóa đơn, báo thanh toán thành công và hiện nút "Quay về". Bấm "Quay về" thì trở lại màn hình chọn rạp, phòng, ngày, giờ; ghế đang chọn dở và số lượng combo bị xóa. Chuyển màn hình bằng ẩn/hiện, không dùng thư viện ngoài.
+- Done when: Chọn F1, F2 và 1 Pepsi rồi bấm xác nhận thì hiện hóa đơn đúng suất chiếu, ghế, combo và tổng $14. Chưa bấm "Thanh toán" thì F1, F2 chưa bị đặt. Bấm "Thanh toán" thì hiện thông báo thành công, hóa đơn được lưu và hiện nút "Quay về". Bấm "Quay về" thì về màn hình chọn rạp, phòng, ngày, giờ. Vào lại đúng suất đó (kể cả sau F5) thì F1, F2 vẫn đã đặt; suất khác thì F1, F2 vẫn trống. Các quy tắc cũ vẫn chạy: tối đa 6 chỗ, chặn ghế trống lẻ, combo, tổng tiền. Không có lỗi trong console.
+- Files touched: `index.html`, `style.css`, `script.js`
+- Order: làm sau task 8.
+
+## 10. Chỉnh sửa giao diện và kiểm tra toàn diện
+
+- What to do: Chỉnh giao diện hai màn hình (màn hình chọn rạp/phòng/ngày/giờ và màn hình ghế) cho thống nhất về màu sắc, khoảng cách, cỡ chữ và kích thước nút, hiển thị gọn trên cả cửa sổ rộng lẫn hẹp. Sau đó chạy kiểm tra toàn diện toàn bộ ứng dụng theo các kịch bản của task 1–9 và sửa lỗi nhỏ tìm thấy. Không thêm chức năng mới, không đổi quy tắc đặt ghế.
+- Done when: Chạy đủ các kịch bản: chọn rạp, phòng, ngày, giờ, vào màn hình ghế, chọn/bỏ chọn ghế, giới hạn 6 chỗ, ghế đôi tính 2 chỗ, chọn combo, tổng tiền đúng, chặn ghế trống lẻ (F1+F3, F2, G5 bị chặn; F1+F2+F3, F8 đặt được), xác nhận đặt ghế, quay lại và đổi rạp, phòng, ngày hoặc giờ (ghế đặt ở suất này không xuất hiện ở suất khác), tải lại trang vẫn giữ ghế đã đặt. Mọi kịch bản cho kết quả đúng, không có lỗi trong console, mọi số tiền có định dạng `$`, hai màn hình nhìn thống nhất và rõ ràng.
 - Files touched: `style.css`, `index.html`, `script.js` (chỉ để sửa lỗi nhỏ tìm thấy khi kiểm tra)
-- Order: làm cuối cùng, sau task 8.
+- Order: làm cuối cùng, sau task 9.

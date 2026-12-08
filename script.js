@@ -22,15 +22,15 @@ for (const row of ['A', 'B', 'C', 'D', 'E']) {
   }
 }
 
-const STORAGE_KEY = 'bookedSeats';
+let storageKey = '';
 function loadBooked() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(saved)) return new Set(saved);
   } catch (e) {}
   return new Set(INITIAL_BOOKED);
 }
-const bookedSeats = loadBooked();
+let bookedSeats = new Set(INITIAL_BOOKED);
 
 function createSeat(code, type, price, booked, wide) {
   const seat = document.createElement('div');
@@ -48,6 +48,7 @@ function createSeat(code, type, price, booked, wide) {
 
 function renderSeatMap() {
   const map = document.getElementById('seat-map');
+  map.innerHTML = '';
 
   SINGLE_ROWS.forEach((rowLabel) => {
     const row = document.createElement('div');
@@ -111,7 +112,7 @@ function updateSeatSummary() {
   });
   COMBOS.forEach((combo, i) => { total += combo.price * comboQty[i]; });
   document.getElementById('selected-seats').textContent =
-    selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : 'Chưa chọn ghế';
+    selectedSeats.size ? Array.from(selectedSeats.keys()).join(', ') : '座席が未選択です';
   document.getElementById('seat-count').textContent = count + '/' + MAX_SEATS;
   document.getElementById('total').textContent = '$' + total;
   document.getElementById('confirm-btn').disabled = selectedSeats.size === 0;
@@ -138,7 +139,7 @@ function onSeatClick(event) {
     let count = 0;
     selectedSeats.forEach((info) => { count += info.places; });
     if (count + places > MAX_SEATS) {
-      showMessage('Tối đa 6 ghế mỗi lượt', 'error');
+      showMessage('1回の予約は最大6席までです', 'error');
       return;
     }
     const price = parseInt(seat.querySelector('small').textContent.slice(1), 10);
@@ -172,28 +173,80 @@ function onConfirm() {
   const isolated = findIsolatedSeats();
   if (isolated.length) {
     showMessage(
-      'Không thể đặt: ' + isolated.map((s) => 'ghế ' + s.code + ' ở hàng ' + s.row).join(', ') +
-      ' bị trống lẻ',
+      '予約できません: ' + isolated.map((s) => s.row + '列の ' + s.code + ' 席').join('、') +
+      ' が1席だけ空いてしまいます',
       'error'
     );
     return;
   }
-  const total = document.getElementById('total').textContent;
-  selectedSeats.forEach((info, code) => {
-    bookedSeats.add(code);
-    const seat = document.querySelector('[data-seat="' + code + '"]');
-    seat.classList.remove('selected', 'standard', 'vip', 'couple');
-    seat.classList.add('booked');
+  let total = 0;
+  selectedSeats.forEach((info) => { total += info.price; });
+  const combos = [];
+  COMBOS.forEach((combo, i) => {
+    if (comboQty[i] > 0) {
+      combos.push({ name: combo.name, qty: comboQty[i], price: combo.price });
+      total += combo.price * comboQty[i];
+    }
   });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(bookedSeats)));
+  pendingInvoice = {
+    show: currentShow.slice(),
+    seats: Array.from(selectedSeats.keys()),
+    combos,
+    total,
+  };
+  document.getElementById('invoice-show').textContent = ['Your Name'].concat(currentShow).join(' – ');
+  document.getElementById('invoice-seats').textContent = '座席: ' + pendingInvoice.seats.join(', ');
+  document.getElementById('invoice-combos').textContent = 'コンボ: ' + (combos.length
+    ? combos.map((c) => c.name + ' x' + c.qty).join(', ') : 'なし');
+  document.getElementById('invoice-total').textContent = '合計金額: $' + total;
+  document.getElementById('pay-message').textContent = '';
+  document.getElementById('pay-message').className = 'message';
+  document.getElementById('pay-btn').hidden = false;
+  document.getElementById('invoice-cancel-btn').hidden = false;
+  document.getElementById('return-btn').hidden = true;
+  document.getElementById('invoice-screen').hidden = false;
+}
+
+let pendingInvoice = null;
+let currentShow = [];
+
+function resetSelection() {
   selectedSeats.clear();
   comboQty.fill(0);
   document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
-  updateSeatSummary();
-  showMessage('Đặt ghế thành công! Tổng tiền: ' + total, 'success');
 }
 
-renderSeatMap();
+document.getElementById('invoice-cancel-btn').addEventListener('click', () => {
+  document.getElementById('invoice-screen').hidden = true;
+});
+
+document.getElementById('pay-btn').addEventListener('click', () => {
+  if (!pendingInvoice) return;
+  pendingInvoice.seats.forEach((code) => bookedSeats.add(code));
+  localStorage.setItem(storageKey, JSON.stringify(Array.from(bookedSeats)));
+  let invoices = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('invoices'));
+    if (Array.isArray(saved)) invoices = saved;
+  } catch (e) {}
+  invoices.push(pendingInvoice);
+  localStorage.setItem('invoices', JSON.stringify(invoices));
+  pendingInvoice = null;
+  const msg = document.getElementById('pay-message');
+  msg.textContent = '支払いが完了しました!';
+  msg.className = 'message success';
+  document.getElementById('pay-btn').hidden = true;
+  document.getElementById('invoice-cancel-btn').hidden = true;
+  document.getElementById('return-btn').hidden = false;
+});
+
+document.getElementById('return-btn').addEventListener('click', () => {
+  resetSelection();
+  document.getElementById('invoice-screen').hidden = true;
+  document.getElementById('seat-screen').hidden = true;
+  document.getElementById('select-screen').hidden = false;
+});
+
 renderCombos();
 document.getElementById('confirm-btn').addEventListener('click', onConfirm);
 document.getElementById('seat-map').addEventListener('click', onSeatClick);
@@ -206,9 +259,33 @@ document.querySelectorAll('.options').forEach((group) => {
     btn.classList.add('active');
   });
 });
+function getShowtime() {
+  const pick = (id) => document.querySelector('#' + id + ' .option.active').textContent;
+  return [pick('city-options'), pick('room-options'), pick('date-options'), pick('time-options')];
+}
+
 document.getElementById('continue-btn').addEventListener('click', () => {
+  const show = getShowtime();
+  currentShow = show;
+  storageKey = 'bookedSeats:' + show.join(':');
+  bookedSeats = loadBooked();
+  selectedSeats.clear();
+  comboQty.fill(0);
+  document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
+  document.getElementById('seat-map').innerHTML = '';
+  renderSeatMap();
+  updateSeatSummary();
+  showMessage('');
+  document.getElementById('show-info-text').textContent = ['Your Name'].concat(show).join(' – ');
   document.getElementById('select-screen').hidden = true;
   document.getElementById('seat-screen').hidden = false;
+});
+
+document.getElementById('back-btn').addEventListener('click', () => {
+  selectedSeats.clear();
+  comboQty.fill(0);
+  document.getElementById('seat-screen').hidden = true;
+  document.getElementById('select-screen').hidden = false;
 });
 
 const TIMES = ['10:00', '13:00', '16:00', '19:00', '22:00'];
@@ -227,7 +304,7 @@ function addOption(group, text) {
 for (let i = 0; i < 7; i++) {
   const d = new Date();
   d.setDate(d.getDate() + i);
-  addOption(dateOptions, d.getDate() + '/' + (d.getMonth() + 1));
+  addOption(dateOptions, (d.getMonth() + 1) + '月' + d.getDate() + '日(' + '日月火水木金土'[d.getDay()] + ')');
 }
 TIMES.forEach((t) => addOption(timeOptions, t));
 
