@@ -73,6 +73,19 @@
       </div>
     </aside>
   </main>
+  <section id="invoice-screen" class="modal-overlay" hidden>
+    <div class="card modal">
+      <h2>Hóa đơn</h2>
+      <div id="invoice-show"></div>
+      <div id="invoice-seats"></div>
+      <div id="invoice-combos"></div>
+      <div id="invoice-total" class="total"></div>
+      <button id="pay-btn" type="button">Thanh toán</button>
+      <button id="invoice-cancel-btn" type="button">Hủy</button>
+      <div id="pay-message" class="message" role="status"></div>
+      <button id="return-btn" type="button" hidden>Quay về</button>
+    </div>
+  </section>
   <script src="script.js"></script>
 </body>
 </html>

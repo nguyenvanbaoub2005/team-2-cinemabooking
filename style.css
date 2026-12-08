@@ -191,3 +191,37 @@ body {
   color: #fff;
   cursor: pointer;
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+  width: min(560px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  font-size: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.modal h2 { font-size: 22px; text-align: center; }
+.modal > div { margin-bottom: 12px; }
+.modal button {
+  width: 100%;
+  height: 49px;
+  margin-top: 8px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: #fff;
+  cursor: pointer;
+}
+.modal button[hidden] { display: none; }
+#invoice-cancel-btn { background: #9399a8; }

@@ -179,20 +179,73 @@ function onConfirm() {
     );
     return;
   }
-  const total = document.getElementById('total').textContent;
-  selectedSeats.forEach((info, code) => {
-    bookedSeats.add(code);
-    const seat = document.querySelector('[data-seat="' + code + '"]');
-    seat.classList.remove('selected', 'standard', 'vip', 'couple');
-    seat.classList.add('booked');
+  let total = 0;
+  selectedSeats.forEach((info) => { total += info.price; });
+  const combos = [];
+  COMBOS.forEach((combo, i) => {
+    if (comboQty[i] > 0) {
+      combos.push({ name: combo.name, qty: comboQty[i], price: combo.price });
+      total += combo.price * comboQty[i];
+    }
   });
-  localStorage.setItem(storageKey, JSON.stringify(Array.from(bookedSeats)));
+  pendingInvoice = {
+    show: currentShow.slice(),
+    seats: Array.from(selectedSeats.keys()),
+    combos,
+    total,
+  };
+  document.getElementById('invoice-show').textContent = ['Your Name'].concat(currentShow).join(' – ');
+  document.getElementById('invoice-seats').textContent = 'Ghế: ' + pendingInvoice.seats.join(', ');
+  document.getElementById('invoice-combos').textContent = 'Combo: ' + (combos.length
+    ? combos.map((c) => c.name + ' x' + c.qty).join(', ') : 'Không');
+  document.getElementById('invoice-total').textContent = 'Tổng tiền: $' + total;
+  document.getElementById('pay-message').textContent = '';
+  document.getElementById('pay-message').className = 'message';
+  document.getElementById('pay-btn').hidden = false;
+  document.getElementById('invoice-cancel-btn').hidden = false;
+  document.getElementById('return-btn').hidden = true;
+  document.getElementById('invoice-screen').hidden = false;
+}
+
+let pendingInvoice = null;
+let currentShow = [];
+
+function resetSelection() {
   selectedSeats.clear();
   comboQty.fill(0);
   document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
-  updateSeatSummary();
-  showMessage('Đặt ghế thành công! Tổng tiền: ' + total, 'success');
 }
+
+document.getElementById('invoice-cancel-btn').addEventListener('click', () => {
+  document.getElementById('invoice-screen').hidden = true;
+});
+
+document.getElementById('pay-btn').addEventListener('click', () => {
+  if (!pendingInvoice) return;
+  pendingInvoice.seats.forEach((code) => bookedSeats.add(code));
+  localStorage.setItem(storageKey, JSON.stringify(Array.from(bookedSeats)));
+  let invoices = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('invoices'));
+    if (Array.isArray(saved)) invoices = saved;
+  } catch (e) {}
+  invoices.push(pendingInvoice);
+  localStorage.setItem('invoices', JSON.stringify(invoices));
+  pendingInvoice = null;
+  const msg = document.getElementById('pay-message');
+  msg.textContent = 'Thanh toán thành công!';
+  msg.className = 'message success';
+  document.getElementById('pay-btn').hidden = true;
+  document.getElementById('invoice-cancel-btn').hidden = true;
+  document.getElementById('return-btn').hidden = false;
+});
+
+document.getElementById('return-btn').addEventListener('click', () => {
+  resetSelection();
+  document.getElementById('invoice-screen').hidden = true;
+  document.getElementById('seat-screen').hidden = true;
+  document.getElementById('select-screen').hidden = false;
+});
 
 renderCombos();
 document.getElementById('confirm-btn').addEventListener('click', onConfirm);
@@ -213,6 +266,7 @@ function getShowtime() {
 
 document.getElementById('continue-btn').addEventListener('click', () => {
   const show = getShowtime();
+  currentShow = show;
   storageKey = 'bookedSeats:' + show.join(':');
   bookedSeats = loadBooked();
   selectedSeats.clear();
