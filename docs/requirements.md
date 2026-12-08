@@ -2,7 +2,7 @@
 
 ## What it does
 
-- Phục vụ khách của rạp chiếu phim, đặt ghế và combo bắp nước cho một phim duy nhất (ví dụ "Your Name"), theo từng thành phố và từng phòng chiếu. Mỗi cặp thành phố – phòng có ghế đã đặt riêng.
+- Phục vụ khách của rạp chiếu phim, đặt ghế và combo bắp nước cho một phim duy nhất (ví dụ "Your Name"), theo từng rạp, phòng chiếu, ngày và giờ chiếu. Mỗi suất chiếu (rạp – phòng – ngày – giờ) có ghế đã đặt riêng.
 - Có 3 loại ghế, giá theo loại ghế (không còn chọn loại vé người lớn / sinh viên / trẻ em):
   - Ghế thường (Standard): $5 ở hàng A, B, F, G, H, I; $7 ở hàng C, D, E.
   - Ghế VIP: $7 (C5 và D9).
@@ -14,12 +14,12 @@
 - Mỗi lượt đặt chọn tối thiểu 1 ghế và tối đa 6 chỗ ngồi (một ghế đôi tính là 2 chỗ). Combo là tùy chọn, không giới hạn số lượng.
 - Không được để lại đúng 1 ghế trống lẻ trong một hàng ghế đơn (A–I): ghế trống bị kẹp giữa hai ghế đã đặt/đang chọn, hoặc giữa ghế đã đặt/đang chọn và mép hàng. Lựa chọn như vậy không được xác nhận. Quy tắc này không áp dụng cho hàng ghế đôi J.
 - Tổng tiền bằng tổng giá các ghế đang chọn cộng tổng tiền combo (giá × số lượng), tự cập nhật mỗi khi đổi ghế hoặc đổi số lượng combo.
-- Ghế đã đặt được lưu trong localStorage riêng cho từng cặp thành phố – phòng (khóa `bookedSeats:<thành phố>:<phòng>`), tải lại trang vẫn giữ nguyên. Số lượng combo không được lưu. Lần mở đầu tiên của mỗi phòng có sẵn các ghế đã đặt để minh họa: toàn bộ hàng A–E (A1–E10, trừ C5 và D9 là ghế VIP còn trống), F6, F7, F9, G7, H7, H8, I5, I7, và các ghế đôi J5-J6, J7-J8, J9-J10.
+- Ghế đã đặt được lưu trong localStorage riêng cho từng suất chiếu (khóa `bookedSeats:<rạp>:<phòng>:<ngày>:<giờ>`), tải lại trang vẫn giữ nguyên. Số lượng combo không được lưu. Lần mở đầu tiên của mỗi suất có sẵn các ghế đã đặt để minh họa: toàn bộ hàng A–E (A1–E10, trừ C5 và D9 là ghế VIP còn trống), F6, F7, F9, G7, H7, H8, I5, I7, và các ghế đôi J5-J6, J7-J8, J9-J10.
 
 ## Screen
 
-- Màn hình chọn (hiện đầu tiên): banner ngang ở trên cùng với chữ "Your Name" đè lên ảnh; bên dưới là hàng nút thành phố Nhật (Tokyo, Osaka, Kyoto, Nagoya, Sapporo), hàng nút phòng (Room A, B, C, D) và nút "Tiếp tục". Nút đang chọn màu cam, nút còn lại viền cam nền trắng; mặc định Tokyo và Room A.
-- Màn hình ghế: hiện dòng "Your Name – Thành phố – Phòng" và nút "← Quay lại" phía trên bố cục bên dưới.
+- Màn hình chọn (hiện đầu tiên): banner ngang ở trên cùng với chữ "Your Name" đè lên ảnh; bên dưới là hàng nút rạp ở Nhật (TOHO Shinjuku, TOHO Umeda, TOHO Kyoto, TOHO Nagoya, TOHO Sapporo), hàng nút phòng (Room A, B, C, D), hàng nút 7 ngày kể từ hôm nay (bấm ngày thì hiện hàng giờ 10:00, 13:00, 16:00, 19:00, 22:00) và nút "Tiếp tục" (chỉ bấm được khi đã chọn giờ). Nút đang chọn màu cam, nút còn lại viền cam nền trắng; mặc định TOHO Shinjuku và Room A.
+- Màn hình ghế: hiện dòng "Your Name – Rạp – Phòng – Ngày – Giờ" và nút "← Quay lại" phía trên bố cục bên dưới.
 - Một trang duy nhất, chạy trực tiếp trong trình duyệt, không dùng thư viện bên ngoài. Ghế chỉ dùng màu sắc; hình ảnh chỉ dùng cho ảnh nhỏ của combo và ảnh banner ở màn hình chọn, lưu sẵn trong thư mục dự án.
 - Bố cục hai cột trên nền sáng: bên trái là màn hình và sơ đồ ghế, bên phải là các khung combo và tổng tiền.
 - Cột trái:
@@ -34,7 +34,7 @@
 
 ## Interactions
 
-- Bấm một nút thành phố hoặc phòng: chỉ nút đó được chọn trong hàng. Bấm "Tiếp tục": chuyển sang màn hình ghế của cặp thành phố – phòng đó.
+- Bấm một nút rạp, phòng, ngày hoặc giờ: chỉ nút đó được chọn trong hàng. Bấm "Tiếp tục": chuyển sang màn hình ghế của suất chiếu đó.
 - Bấm "← Quay lại": về màn hình chọn, ghế đang chọn dở và số lượng combo bị xóa.
 - Bấm ghế còn trống (thường, VIP hoặc đôi): ghế chuyển sang "đang chọn", mã ghế xuất hiện trong "Ghế đã chọn", tổng tiền cập nhật ngay.
 - Bấm lại ghế đang chọn: ghế trở về trạng thái ban đầu, mã bị xóa khỏi danh sách và tổng tiền cập nhật.
@@ -51,7 +51,7 @@
 
 - Đăng nhập, đăng ký hoặc quản lý thành viên.
 - Thanh toán trực tuyến.
-- Chọn phim hoặc nhiều giờ chiếu (chỉ có một phim, chọn theo thành phố và phòng).
+- Chọn phim (chỉ có một phim, chọn theo rạp, phòng, ngày và giờ).
 - Lưu dữ liệu trên máy chủ hoặc đồng bộ giữa các thiết bị.
 - Ghế dành cho xe lăn hoặc các loại ghế đặc biệt khác ngoài ghế thường, VIP và đôi.
 - Lưu combo đã đặt, hủy hoặc đổi ghế đã đặt (kể cả nút đặt lại dữ liệu).
