@@ -56,9 +56,16 @@
 - Files touched: `script.js`, `index.html`, `style.css`
 - Order: làm sau task 7.
 
-## 9. Chỉnh sửa giao diện và kiểm tra toàn diện
+## 9. Hóa đơn thanh toán và quay về màn hình chọn rạp/giờ
 
-- What to do: Chỉnh giao diện hai màn hình (màn hình chọn rạp/phòng/ngày/giờ và màn hình ghế) cho thống nhất về màu sắc, khoảng cách, cỡ chữ và kích thước nút, hiển thị gọn trên cả cửa sổ rộng lẫn hẹp. Sau đó chạy kiểm tra toàn diện toàn bộ ứng dụng theo các kịch bản của task 1–8 và sửa lỗi nhỏ tìm thấy. Không thêm chức năng mới, không đổi quy tắc đặt ghế.
+- What to do: Ở màn hình ghế, bấm "Xác nhận đặt ghế" thì chưa đặt ngay mà hiện popup hóa đơn ở giữa màn hình (có lớp nền mờ bên dưới) gồm suất chiếu (Your Name, rạp, phòng, ngày, giờ), ghế đã chọn, combo và tổng tiền. Bấm "Thanh toán" thì lưu ghế đã đặt vào localStorage theo suất chiếu (như task 8), lưu hóa đơn, báo thanh toán thành công và hiện nút "Quay về". Bấm "Quay về" thì trở lại màn hình chọn rạp, phòng, ngày, giờ; ghế đang chọn dở và số lượng combo bị xóa. Chuyển màn hình bằng ẩn/hiện, không dùng thư viện ngoài.
+- Done when: Chọn F1, F2 và 1 Pepsi rồi bấm xác nhận thì hiện hóa đơn đúng suất chiếu, ghế, combo và tổng $14. Chưa bấm "Thanh toán" thì F1, F2 chưa bị đặt. Bấm "Thanh toán" thì hiện thông báo thành công, hóa đơn được lưu và hiện nút "Quay về". Bấm "Quay về" thì về màn hình chọn rạp, phòng, ngày, giờ. Vào lại đúng suất đó (kể cả sau F5) thì F1, F2 vẫn đã đặt; suất khác thì F1, F2 vẫn trống. Các quy tắc cũ vẫn chạy: tối đa 6 chỗ, chặn ghế trống lẻ, combo, tổng tiền. Không có lỗi trong console.
+- Files touched: `index.html`, `style.css`, `script.js`
+- Order: làm sau task 8.
+
+## 10. Chỉnh sửa giao diện và kiểm tra toàn diện
+
+- What to do: Chỉnh giao diện hai màn hình (màn hình chọn rạp/phòng/ngày/giờ và màn hình ghế) cho thống nhất về màu sắc, khoảng cách, cỡ chữ và kích thước nút, hiển thị gọn trên cả cửa sổ rộng lẫn hẹp. Sau đó chạy kiểm tra toàn diện toàn bộ ứng dụng theo các kịch bản của task 1–9 và sửa lỗi nhỏ tìm thấy. Không thêm chức năng mới, không đổi quy tắc đặt ghế.
 - Done when: Chạy đủ các kịch bản: chọn rạp, phòng, ngày, giờ, vào màn hình ghế, chọn/bỏ chọn ghế, giới hạn 6 chỗ, ghế đôi tính 2 chỗ, chọn combo, tổng tiền đúng, chặn ghế trống lẻ (F1+F3, F2, G5 bị chặn; F1+F2+F3, F8 đặt được), xác nhận đặt ghế, quay lại và đổi rạp, phòng, ngày hoặc giờ (ghế đặt ở suất này không xuất hiện ở suất khác), tải lại trang vẫn giữ ghế đã đặt. Mọi kịch bản cho kết quả đúng, không có lỗi trong console, mọi số tiền có định dạng `$`, hai màn hình nhìn thống nhất và rõ ràng.
 - Files touched: `style.css`, `index.html`, `script.js` (chỉ để sửa lỗi nhỏ tìm thấy khi kiểm tra)
-- Order: làm cuối cùng, sau task 8.
+- Order: làm cuối cùng, sau task 9.
