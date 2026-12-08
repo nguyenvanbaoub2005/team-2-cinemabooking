@@ -1,7 +1,12 @@
 const SINGLE_ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 const SEATS_PER_ROW = 10;
 const ROW_PRICE = { A: 5, B: 5, C: 7, D: 7, E: 7, F: 5, G: 5, H: 5, I: 5 };
-const VIP_SEATS = ['C5', 'D9'];
+const VIP_ROWS = ['C', 'D', 'E'];
+const VIP_SEATS = [];
+VIP_ROWS.forEach((row) => {
+  for (let n = 1; n <= SEATS_PER_ROW; n++) VIP_SEATS.push(row + n);
+});
+const FREE_SAMPLE_SEATS = ['C5', 'D9'];
 const COUPLE_PRICE = 10;
 const COUPLE_SEATS = ['J1-J2', 'J3-J4', 'J5-J6', 'J7-J8', 'J9-J10'];
 
@@ -18,7 +23,7 @@ const INITIAL_BOOKED = [
 for (const row of ['A', 'B', 'C', 'D', 'E']) {
   for (let n = 1; n <= SEATS_PER_ROW; n++) {
     const code = row + n;
-    if (!VIP_SEATS.includes(code)) INITIAL_BOOKED.push(code);
+    if (!FREE_SAMPLE_SEATS.includes(code)) INITIAL_BOOKED.push(code);
   }
 }
 
