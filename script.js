@@ -22,15 +22,15 @@ for (const row of ['A', 'B', 'C', 'D', 'E']) {
   }
 }
 
-const STORAGE_KEY = 'bookedSeats';
+let storageKey = '';
 function loadBooked() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(saved)) return new Set(saved);
   } catch (e) {}
   return new Set(INITIAL_BOOKED);
 }
-const bookedSeats = loadBooked();
+let bookedSeats = new Set(INITIAL_BOOKED);
 
 function createSeat(code, type, price, booked, wide) {
   const seat = document.createElement('div');
@@ -48,6 +48,7 @@ function createSeat(code, type, price, booked, wide) {
 
 function renderSeatMap() {
   const map = document.getElementById('seat-map');
+  map.innerHTML = '';
 
   SINGLE_ROWS.forEach((rowLabel) => {
     const row = document.createElement('div');
@@ -185,7 +186,7 @@ function onConfirm() {
     seat.classList.remove('selected', 'standard', 'vip', 'couple');
     seat.classList.add('booked');
   });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(bookedSeats)));
+  localStorage.setItem(storageKey, JSON.stringify(Array.from(bookedSeats)));
   selectedSeats.clear();
   comboQty.fill(0);
   document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
@@ -193,7 +194,6 @@ function onConfirm() {
   showMessage('Đặt ghế thành công! Tổng tiền: ' + total, 'success');
 }
 
-renderSeatMap();
 renderCombos();
 document.getElementById('confirm-btn').addEventListener('click', onConfirm);
 document.getElementById('seat-map').addEventListener('click', onSeatClick);
@@ -206,9 +206,32 @@ document.querySelectorAll('.options').forEach((group) => {
     btn.classList.add('active');
   });
 });
+function getShowtime() {
+  const pick = (id) => document.querySelector('#' + id + ' .option.active').textContent;
+  return [pick('city-options'), pick('room-options'), pick('date-options'), pick('time-options')];
+}
+
 document.getElementById('continue-btn').addEventListener('click', () => {
+  const show = getShowtime();
+  storageKey = 'bookedSeats:' + show.join(':');
+  bookedSeats = loadBooked();
+  selectedSeats.clear();
+  comboQty.fill(0);
+  document.querySelectorAll('.qty-value').forEach((el) => { el.textContent = '0'; });
+  document.getElementById('seat-map').innerHTML = '';
+  renderSeatMap();
+  updateSeatSummary();
+  showMessage('');
+  document.getElementById('show-info-text').textContent = ['Your Name'].concat(show).join(' – ');
   document.getElementById('select-screen').hidden = true;
   document.getElementById('seat-screen').hidden = false;
+});
+
+document.getElementById('back-btn').addEventListener('click', () => {
+  selectedSeats.clear();
+  comboQty.fill(0);
+  document.getElementById('seat-screen').hidden = true;
+  document.getElementById('select-screen').hidden = false;
 });
 
 const TIMES = ['10:00', '13:00', '16:00', '19:00', '22:00'];

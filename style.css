@@ -150,6 +150,9 @@ body {
 
 [hidden] { display: none !important; }
 
+.show-info { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 600; }
+.show-info button { padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+
 .select-screen { max-width: 1132px; margin: 0 auto; padding: 48px 24px; }
 .banner { position: relative; height: 300px; border-radius: 8px; overflow: hidden; }
 .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
