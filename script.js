@@ -28,7 +28,11 @@ function loadBooked() {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(saved)) return new Set(saved);
   } catch (e) {}
-  return new Set(INITIAL_BOOKED);
+  return isFirstDate() ? new Set(INITIAL_BOOKED) : new Set();
+}
+function isFirstDate() {
+  const options = Array.from(document.querySelectorAll('#date-options .option'));
+  return options.findIndex((o) => o.classList.contains('active')) === 0;
 }
 let bookedSeats = new Set(INITIAL_BOOKED);
 
